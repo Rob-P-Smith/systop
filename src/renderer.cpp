@@ -246,18 +246,17 @@ void Renderer::draw_cpu(const CpuMonitor& cpu, const PowerStats& power, const Th
     const char* c2c = color_for_temp(sum.ccd2_temp);
 
     if (power.available) {
-        double total = power.pkg_watt + power.soc_watt;
         emit("\033[38;5;%dm║\033[0m \033[1mLoad:\033[0m %s%3d%%\033[0m  \033[1mAvg:\033[0m %4d MHz  "
              "\033[1mPkg:\033[0m %s%d°C\033[0m  \033[1mCCD1:\033[0m %s%d°C\033[0m  "
-             "\033[1mCCD2:\033[0m %s%d°C\033[0m  \033[1mPkg:\033[0m %.1fW  \033[1mSoC:\033[0m %.1fW  \033[1mTotal:\033[0m %.1fW"
+             "\033[1mCCD2:\033[0m %s%d°C\033[0m  \033[1mPower:\033[0m %.1fW"
              "\033[%dG\033[38;5;%dm║\033[0m\n",
              c, lc, sum.avg_busy, sum.avg_mhz,
              ptc, sum.pkg_temp, c1c, sum.ccd1_temp, c2c, sum.ccd2_temp,
-             power.pkg_watt, power.soc_watt, total, rb, c);
+             power.pkg_watt, rb, c);
     } else {
         emit("\033[38;5;%dm║\033[0m \033[1mLoad:\033[0m %s%3d%%\033[0m  \033[1mAvg:\033[0m %4d MHz  "
              "\033[1mPkg:\033[0m %s%d°C\033[0m  \033[1mCCD1:\033[0m %s%d°C\033[0m  "
-             "\033[1mCCD2:\033[0m %s%d°C\033[0m  \033[1mPkg:\033[0m N/A  \033[1mSoC:\033[0m N/A  \033[1mTotal:\033[0m N/A"
+             "\033[1mCCD2:\033[0m %s%d°C\033[0m  \033[1mPower:\033[0m N/A"
              "\033[%dG\033[38;5;%dm║\033[0m\n",
              c, lc, sum.avg_busy, sum.avg_mhz,
              ptc, sum.pkg_temp, c1c, sum.ccd1_temp, c2c, sum.ccd2_temp, rb, c);

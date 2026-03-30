@@ -3,8 +3,6 @@
 
 struct PowerStats {
     double pkg_watt;
-    double cor_watt;
-    double soc_watt;
     bool available;
 };
 
@@ -22,5 +20,5 @@ public:
 
 private:
     FILE* pipe_ = nullptr;
-    PowerStats stats_{0, 0, 0, false};
+    PowerStats stats_{0, false};
 };

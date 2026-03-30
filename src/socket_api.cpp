@@ -147,8 +147,8 @@ int SocketApi::build_json(char* buf, int cap,
     // Power
     auto& ps = power.stats();
     safe_append(buf, cap, off,
-        ",\"power\":{\"available\":%s,\"pkg_watt\":%.1f,\"cor_watt\":%.1f,\"soc_watt\":%.1f}",
-        ps.available ? "true" : "false", ps.pkg_watt, ps.cor_watt, ps.soc_watt);
+        ",\"power\":{\"available\":%s,\"pkg_watt\":%.1f}",
+        ps.available ? "true" : "false", ps.pkg_watt);
 
     safe_append(buf, cap, off, "}\n");
     buf[off] = '\0';
