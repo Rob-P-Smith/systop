@@ -8,6 +8,9 @@ Two binaries:
 
 ![C++17](https://img.shields.io/badge/C%2B%2B-17-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Platform](https://img.shields.io/badge/platform-Linux-lightgrey)
 
+<img width="1374" height="1121" alt="image" src="https://github.com/user-attachments/assets/d1e93944-b041-4ff7-83c2-dd4d68bcdddc" />
+
+
 ## What it monitors
 
 | Section | Metrics |
